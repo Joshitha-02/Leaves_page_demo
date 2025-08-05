@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anika HRM</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap" />
+    <link rel="stylesheet" href="leave_1.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.0/chart.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/26eea4c998.js" crossorigin="anonymous"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="header">
+        <div class="header-title">Leave Management</div>
+        <div class="help-icon">      
+            <svg xmlns="http://www.w3.org/2000/svg"  viewBox="0 0 24 24" fill="none" stroke="#ff5400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:2.5vw;height: 2.5vw;">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+  </div>
+    </div>
+    
+    <div class="sidebar">
+        <div class="logo-container">
+            <img class="logo-1-icon18" alt="" src="https://ik.imagekit.io/jxuol7kjt/logo-12@2x.png?updatedAt=1740831644868" />
+            <div class="logo-text">Anika <span>HRM</span></div>
+        </div>
+        
+        <div class="my-view">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"></path>
+            <polygon points="12 15 17 21 7 21 12 15"></polygon>
+          </svg>
+            Hr View
+        </div>
+        <div class="my-view">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2h-1"></path>
+            <polygon points="12 15 17 21 7 21 12 15"></polygon>
+          </svg>
+            Manager View
+        </div>
+        
+        <div class="menu-item" onclick="window.location.href='test_emp.php'">
+           <img src="https://hrms.anikasterilis.com/public/vector3.svg" alt="">
+            Dashboard
+        </div>
+        
+       
+        
+        <div class="menu-item" id="leaveMenu" onclick="window.location.href='apply-leave-emp.php'">
+            <img class="user" style="margin-left:1vw" src="https://hrms.anikasterilis.com/emp_public/vector2.svg" alt="">
+            Leaves
+        </div>
+        
+        
+        
+        <div class="menu-item " onclick="window.location.href='attendenceemp2.php'">
+            <img src="https://hrms.anikasterilis.com/emp_public/vector4.svg" alt="">
+            Attendance
+           
+        </div>
+        <div class="menu-item" onclick="window.location.href='card.php'">
+            <img src="https://hrms.anikasterilis.com/emp_public/arcticonsgooglepay2.svg" alt="">
+            Directories
+        </div>
+        
+        <div class="menu-item" onclick="window.location.href='./module_transition_emp-policies/index.php?target=https://hrms.anikasterilis.com/emppolicy/emppolicy.php'">
+            <img src="https://hrms.anikasterilis.com/emp_public/streamlineinterfacecontentchartproductdataanalysisanalyticsgraphlinebusinessboardchart1.svg" alt="">
+            Policies
+        </div>
+
+      
+        
+        <div class="logout">
+          <img src="https://hrms.anikasterilis.com/emp_public/group2.svg" alt="">
+          <p>Logout</p>
+        </div>
+    </div>
+    <!--main content-->
+    <div class="main-content">
+        <div class="leave-header">
+            
+            <button id="applyLeaveBtn" class="toggle-btn active" onclick="setActive(this, 'leaveFormContainer')">
+                Apply Leave
+            </button>
+            <button id="myLeavesBtn" class="toggle-btn" onclick="setActive(this, 'myLeavesContainer')">
+                My Leaves
+            </button>
+            <button id="leaveHistoryBtn" class="toggle-btn" onclick="setActive(this, 'leaveHistoryContainer')">
+                Leave History
+            </button>
+
+         </div>
+
+         <!-- Sections -->
+        
+        <div id="leaveFormContainer" class="section active">
+            <div class="leave-container">
+                <div class="apply-section">
+                    <h2 class="apply-leave" style="font-size: 1.2vw;font-weight: 500;">Apply Leave</h2>
+                    <button id="infoBtn" class="help-btn" onclick="openModal()">
+                        <i class="fas fa-question-circle" style="margin-top: 0.3vw;"></i>
+                        <div>
+                            <span>Need help with leave management?</span>
+                            <p>Check our FAQ section for quick answers to common questions</p>
+                        </div>
+                    </button>
+                    <!--modal-->
+                    <div id="helpModal" class="modal">
+                        <div class="modal-content">
+                            <button onclick="closeModal()" class="close-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            </button>
+                            <a href="#" class="flex items-center text-orange-600">
+                                <svg  aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/>
+                                </svg>
+                                <span>How to apply for Leave</span>
+                            </a>
+                            <a href="#" class="flex items-center text-orange-600">
+                                <svg  aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/>
+                                </svg>
+                                <span >How to Track Your Leave and Check Application Status</span>
+                            </a>
+                            <a href="#" class="flex items-center text-orange-600">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/>
+                                </svg>
+                                <span >Checking Employee Leave Balance</span>
+                            </a>
+                            <a href="#" class="flex items-center text-orange-600">
+                                <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
+                                    <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 5 7 7-7 7"/>
+                                </svg>
+                                <span >Viewing and Downloading Leave Transactions</span>
+                            </a>
+                          
+                        </div>
+                    </div>
+                     
+                    
+                    <form>
+                        <div class="form-group">
+                            <label for="leaveType">Leave Type</label>
+                            <select id="leaveType" class="form-control">
+                                <option selected>Sick Leave</option>
+                                <option>Casual Leave</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="startDate">Start Date</label>
+                            <div class="date-input">
+                                <input type="date" id="startDate" class="form-control" placeholder="dd-mm-yyyy">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="endDate">End Date</label>
+                            <div class="date-input">
+                                <input type="date" id="endDate" class="form-control" placeholder="dd-mm-yyyy">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reason">Reason for Leave</label>
+                            <textarea id="reason" class="form-control"></textarea>
+                        </div>
+                        
+                        <button type="button" class="btn-apply">Apply</button>
+                    </form>
+                </div>
+                
+                <div class="process-section">
+                    <h2 class="leave-application" style="font-size: 1.2vw;font-weight: 500;">Leave Application Process</h2>
+                    
+                    <div class="process-steps">
+                        <div class="step-line"></div>
+                        
+                        <div class="step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <div class="step-title">Fill Leave Form</div>
+                                <div class="step-text">Complete the leave application form with dates and reason.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <div class="step-title">HR Approval</div>
+                                <div class="step-text">HR team reviews and processes your approved leave request.</div>
+                            </div>
+                        </div>
+                        
+                        <div class="step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <div class="step-title">Manager Approval</div>
+                                <div class="step-text">Your request will be reviewed by your Manager.</div>
+                                <div class="approval-status">
+                                    <span class="status-badge status-pending">Pending</span>
+                                    <span class="status-badge status-approved">Approved</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step completed">
+                            <div class="step-number">✓</div>
+                            <div class="step-content">
+                                <div class="step-title">Leave Confirmed</div>
+                                <div class="step-text">Email confirmation will be sent.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            <!-- <p>Leave application form.</p> -->
+        </div>
+    </div>
+        <!-- <div id="myLeavesContainer" class="section"> -->
+            
+                <div id="myLeavesContainer" class="section ">
+                    <div class="container">
+                        <div class="container-1">
+                        <div class="section-title">
+                            <i class="fa-solid fa-calendar"></i> Leave Balance Summary
+                        </div>
+                    <div class="balance-card">
+
+                        <!-- <div class="balance-number"></div> -->
+                        <div class="balance-label">Total Leave Balance: 5</div>
+
+                        <div class="info-cards">
+                            <div class="info-card">
+                                <div class="allocation-info">
+                                    <div class="allocation-title">
+                                        <i class="fa-solid fa-clock"></i> Next Allocation
+                                    </div>
+                                    <div class="allocation-value"  style="margin-left: 1vw;">2 Leaves</div>
+                                    <div class="allocation-date"  style="margin-left: 1vw;">On May 1, 2025</div>
+                                </div>
+                            </div>
+                            <div class="info-card">
+                                <div class="monthly-info">
+                                    <div class="monthly-title">
+                                        <i class="fa-solid fa-clock"></i>  2 leaves credited monthly
+                                    </div>
+                                    <div class="monthly-detail" style="margin-left: 1vw;">1 CL + 1 SL credited monthly</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="info-cards">
+                            <div class="info-card">
+                                <div class="leave-info">
+
+                                        <div class="leave-label">Last Leave</div>
+                                        <div class="leave-detail">Mar 13, 2025 (Half Day)</div>
+                                    <!-- </div> -->
+                                    <div class="leave-status">Approved</div>
+                                </div>
+                            </div>
+                            <div class="info-card">
+                                <div class="leave-info">
+                                    <div>
+                                        <div class="leave-label">Leave Taken</div>
+                                        <div class="leave-detail">In last 30 days</div>
+                                    </div>
+                                    <div class="leave-days">1.5 days</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div></div>
+                <div class="card">
+                    <div class="recent-title">
+                        <h2><i class="fa-solid fa-calendar"></i>  
+                            Recent Leave History</h2>
+                        <div class="view-all">
+                            <i class="fa-solid fa-circle-info"></i>
+                            View complete transaction history in Leave History tab
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="leave-table">
+                        <thead>
+                            <tr>
+                                <th>Leave Type</th>
+                                <th>Applied On</th>
+                                <th>Leave Date(s)</th>
+                                <th>Reason</th>
+                                <th>Leave Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>HALF DAY</td>
+                                <td>
+                                    13-03-2025<br>
+                                    <span class="applied-by">Thru HR</span>
+                                </td>
+                                <td>13-03-2025 14:00 to 13-03-2025 18:00</td>
+                                <td>Bank Purpose.</td>
+                                <td>
+                                    <div class="approved-badge">
+                                        <i>✓</i> Approved
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>CASUAL LEAVE</td>
+                                <td>
+                                    05-03-2025<br>
+                                    <span class="applied-by">self</span>
+                                </td>
+                                <td>05-03-2025 to 05-03-2025</td>
+                                <td>Personal Problem</td>
+                                <td>
+                                    <div class="approved-badge">
+                                        <i>✓</i> Approved
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>CASUAL LEAVE</td>
+                                <td>
+                                    25-02-2025<br>
+                                    <span class="applied-by">self</span>
+                                </td>
+                                <td>05-03-2025 to 05-03-2025</td>
+                                <td>Personal Problem</td>
+                                <td>
+                                    <div class="approved-badge">
+                                        <i>✓</i> Approved
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>CASUAL LEAVE</td>
+                                <td>
+                                    15-02-2025<br>
+                                    <span class="applied-by">self</span>
+                                </td>
+                                <td>05-03-2025 to 05-03-2025</td>
+                                <td>Personal Problem</td>
+                                <td>
+                                    <div class="approved-badge">
+                                        <i>✓</i> Approved
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>CASUAL LEAVE</td>
+                                <td>
+                                    25-02-2025<br>
+                                    <span class="applied-by">self</span>
+                                </td>
+                                <td>05-03-2025 to 05-03-2025</td>
+                                <td>Marriage Function</td>
+                                <td>
+                                    <div class="approved-badge">
+                                        <i>✓</i> Approved
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>CASUAL LEAVE</td>
+                                <td>
+                                    25-02-2025<br>
+                                    <span class="applied-by">self</span>
+                                </td>
+                                <td>05-03-2025 to 05-03-2025</td>
+                                <td>House Ceremony</td>
+                                <td>
+                                    <div class="approved-badge">
+                                        <i>✓</i> Approved
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div></div>
+        
+           
+                </div>
+            <!-- </div> -->
+        </div>
+
+        <div id="leaveHistoryContainer" class="section hidden">
+            <h2>Leave History</h2>
+            <p>Past leave records.</p>
+        </div>
+    </div>
+    
+    
+        <script>
+   function setActive(button, containerId) {
+        // Hide all sections
+        document.querySelectorAll('.section').forEach(section => {
+            section.classList.remove('active');
+        });
+
+        // Show selected section
+        document.getElementById(containerId).classList.add('active');
+
+        // Remove 'active' class from all buttons
+        document.querySelectorAll('.toggle-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+
+        // Add 'active' class to clicked button
+        button.classList.add('active');
+    }
+
+    window.onload = function () {
+        document.getElementById("leaveMenu").classList.add("active");
+        setActive(document.getElementById('applyLeaveBtn'), 'leaveFormContainer');
+    };
+
+
+        function openModal() {
+        document.getElementById("helpModal").style.display = "block";
+    }
+
+        function closeModal() {
+        document.getElementById("helpModal").style.display = "none";
+    }
+
+    // Close modal when clicking outside
+    window.onclick = function(event) {
+        let modal = document.getElementById("helpModal");
+        if (event.target === modal) {
+            modal.style.display = "none";
+        }
+    }
+
+  </script>
+  </body>
+  </html>
